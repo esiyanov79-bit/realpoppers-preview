@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealPoppers — варианты приложения</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 14px;background:#111216;color:#f6f3ef;font:15px Arial,sans-serif}
+main{max-width:980px;margin:auto}
+header{text-align:center;margin-bottom:20px}
+header small{color:#d2ae91;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
+h1{font-size:clamp(25px,5vw,38px);margin:10px 0}
+header p,.note p{color:#aaa;line-height:1.5}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{border:1px solid #444;background:#202126;color:#eee;border-radius:22px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#d6b294;color:#211913;border-color:#d6b294}
+.layout{display:grid;grid-template-columns:390px minmax(230px,1fr);gap:30px;align-items:center;justify-content:center}
+.phone{background:#f6f5f2;color:#1b1b1d;border:7px solid #292a30;border-radius:38px;min-height:730px;max-width:390px;width:100%;margin:auto;position:relative;overflow:hidden;padding-bottom:70px;box-shadow:0 24px 65px #0008}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 17px 12px}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}.logo b{color:#a44938}
+.cart{border:1px solid #e4e0dc;border-radius:13px;background:#fff;padding:10px}
+.search{margin:0 16px 13px;background:#fff;border:1px solid #e7e3de;border-radius:13px;padding:12px;color:#888}
+.chips{display:flex;gap:7px;padding:0 16px 14px;overflow:hidden}
+.chip{white-space:nowrap;background:#eae8e4;border-radius:18px;padding:9px 12px;font-size:12px;font-weight:bold}
+.chip:first-child{background:#25262b;color:white}
+.hero{margin:0 16px 17px;padding:17px;border-radius:18px;background:linear-gradient(125deg,#332626,#75483e);color:white;min-height:112px}
+.hero small{color:#e2c7b8;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.hero strong{display:block;font-size:19px;margin:9px 0 5px}
+.hero span{font-size:11px;color:#e3d8d2}
+.section{padding:0 16px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.heading h2{font-size:17px;margin:0}
+.heading span{font-size:12px;color:#a44938;font-weight:bold}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.product{background:#fff;border:1px solid #eae7e2;border-radius:15px;padding:9px;min-width:0}
+.bottle{height:92px;border-radius:11px;background:linear-gradient(145deg,#eeece8,#d8d2c8);display:grid;place-items:center;position:relative}
+.bottle:before{content:"";position:absolute;width:34px;height:58px;bottom:10px;border-radius:7px;background:linear-gradient(90deg,#141519,#3b3d42,#15161a);box-shadow:inset 4px 0 #ffffff22}
+.bottle:after{content:"";position:absolute;width:16px;height:11px;bottom:66px;background:#15161a;border-radius:3px 3px 0 0}
+.bottle b{z-index:1;color:#e7d8c8;font-size:6px;letter-spacing:1px;margin-top:12px}
+.name{font-size:12px;font-weight:bold;margin:8px 0 4px;min-height:27px}
+.meta{font-size:10px;color:#888}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-size:13px;font-weight:900}
+.add{border:0;border-radius:10px;background:#a44938;color:white;width:32px;height:30px;font-size:19px;cursor:pointer}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:65px;background:#fff;border-top:1px solid #e7e3de;display:flex;justify-content:space-around;align-items:center}
+.nav{text-align:center;color:#888;font-size:9px;font-weight:bold}.nav i{display:block;font-style:normal;font-size:17px;margin-bottom:3px}
+.nav:first-child{color:#a44938}
+.note h2{font-size:27px;margin:0 0 10px}
+.note p{font-size:15px}
+.note ul{padding-left:18px;color:#e2e0df;line-height:1.7}
+.tag{color:#d2ae91;font-weight:bold;font-size:11px;letter-spacing:1px}
+body.v2 .phone{background:#15161b;color:#f5f2ee}
+body.v2 .logo{color:#f5f2ee} body.v2 .logo b{color:#d2ae91}
+body.v2 .cart,body.v2 .search,body.v2 .product,body.v2 .bottom{background:#202127;color:#f5f2ee;border-color:#36373d}
+body.v2 .chip{background:#292a30;color:#ddd} body.v2 .chip:first-child{background:#d2ae91;color:#211913}
+body.v2 .hero{background:linear-gradient(125deg,#181a20,#493a30);border:1px solid #625344}
+body.v2 .bottle{background:linear-gradient(145deg,#292b31,#39332e)}
+body.v2 .add{background:#d2ae91;color:#211913}
+body.v3 .hero{display:none}
+body.v3 .filter{display:flex}
+.filter{display:none;margin:0 16px 12px;padding:12px;border:1px solid #e7e3de;background:#fff;border-radius:13px;justify-content:space-between;font-size:12px;font-weight:bold}
+.filter span{color:#a44938}
+body.v3 .products{grid-template-columns:1fr}
+body.v3 .product{display:grid;grid-template-columns:70px 1fr auto;gap:9px;align-items:center;padding:8px}
+body.v3 .bottle{height:64px}
+body.v3 .bottle:before{transform:scale(.7);bottom:2px}
+body.v3 .bottle:after{transform:scale(.7);bottom:43px}
+body.v3 .name{margin:0 0 5px;min-height:0}
+body.v3 .row{display:flex;flex-direction:column;gap:5px;margin:0}
+@media(max-width:700px){body{padding:19px 10px}.layout{grid-template-columns:1fr;gap:20px}.phone{max-width:390px}.note{max-width:390px;margin:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <small>Концепция мобильного приложения</small>
+  <h1>Три варианта RealPoppers</h1>
+  <p>Выберите вариант интерфейса. Макет подстраивается под экран телефона.</p>
+</header>
+<nav class="tabs">
+  <button class="active" onclick="show(1)">1 · Чистый каталог</button>
+  <button onclick="show(2)">2 · Тёмная витрина</button>
+  <button onclick="show(3)">3 · Быстрый выбор</button>
+</nav>
+<div class="layout">
+  <section class="phone" id="phone"></section>
+  <aside class="note" id="note"></aside>
+</div>
+<p style="text-align:center;color:#888;font-size:11px;margin:22px auto;max-width:600px;line-height:1.5">
+  Визуальный прототип. Товары и цены приведены для примера; оформление и отправка заказов не подключены.
+</p>
+</main>
+<script>
+const items=[
+  ["BLUE BOY","10 мл · В наличии","1 200 ₽"],
+  ["RUSH ULTRA STRONG","10 мл · В наличии","1 200 ₽"],
+  ["VOODOO","10 мл · В наличии","1 000 ₽"],
+  ["IRON FIST RAW","24 мл · В наличии","2 500 ₽"]
+];
+const info={
+  1:["ВАРИАНТ 1","Чистый каталог","Светлый и понятный экран: категории и популярные товары сразу перед глазами.",["Простая навигация","Карточки с ценой и наличием","Быстро добавить товар в корзину"]],
+  2:["ВАРИАНТ 2","Тёмная витрина","Более выразительный стиль с тёмной темой и крупным блоком рекомендаций.",["Акцент на образе бренда","Крупная промо-подборка","Тёплые золотистые акценты"]],
+  3:["ВАРИАНТ 3","Быстрый выбор","Компактный каталог с вынесенной кнопкой фильтров для сравнения товаров.",["Фильтры над списком","Больше товаров на экране","Удобно сравнивать объём и цену"]]
+};
+function product(x){return `<article class="product"><div class="bottle"><b>REAL<br>POPPERS</b></div><div><div class="name">${x[0]}</div><div class="meta">${x[1]}</div></div><div class="row"><span class="price">${x[2]}</span><button class="add" onclick="add(this)">+</button></div></article>`}
+function show(n){
+ document.body.classList.toggle("v2",n===2);document.body.classList.toggle("v3",n===3);
+ document.querySelectorAll(".tabs button").forEach((b,i)=>b.classList.toggle("active",i+1===n));
+ const title=n===3?"Каталог попперсов":"Популярное";
+ document.getElementById("phone").innerHTML=`<div class="top"><div class="logo">REAL<b>POPPERS</b></div><div class="cart">Корзина <span id="count">0</span></div></div><div class="search">⌕ &nbsp; Поиск по каталогу</div><div class="chips"><span class="chip">Попперсы</span><span class="chip">Наборы</span><span class="chip">Лубриканты</span><span class="chip">Аксессуары</span></div><div class="hero"><small>Выбор RealPoppers</small><strong>${n===2?"Хиты, которые выбирают снова":"Найдите свой вариант"}</strong><span>Каталог · Новинки · Рекомендации</span></div><div class="filter">Фильтры и сортировка <span>Настроить</span></div><section class="section"><div class="heading"><h2>${title}</h2><span>Все товары</span></div><div class="products">${items.map(product).join("")}</div></section><nav class="bottom"><div class="nav"><i>⌂</i>Главная</div><div class="nav"><i>▦</i>Каталог</div><div class="nav"><i>♡</i>Избранное</div><div class="nav"><i>▣</i>Корзина</div><div class="nav"><i>☏</i>Контакты</div></nav>`;
+ const d=info[n];document.getElementById("note").innerHTML=`<div class="tag">${d[0]}</div><h2>${d[1]}</h2><p>${d[2]}</p><ul>${d[3].map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+function add(btn){let count=document.getElementById("count");count.textContent=Number(count.textContent)+1;btn.textContent="✓";setTimeout(()=>btn.textContent="+",700)}
+show(1);
+</script>
+</body>
+</html>
